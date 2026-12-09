@@ -3,8 +3,9 @@ on:
   push:
     branches: [main]
     paths: ['site/**', '.github/workflows/site.yml']
+  # Every pull request, with no path filter: the main ruleset requires this workflow's "build" check, and
+  # a pull request the filter skipped (Go only, for example) could never be merged.
   pull_request:
-    paths: ['site/**', '.github/workflows/site.yml']
   workflow_dispatch:
 
 permissions:

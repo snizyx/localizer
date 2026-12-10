@@ -1,5 +1,6 @@
 ---
 title: GitHub Action
+seoTitle: GitHub Action for CLI translations | Localizer
 description: Keep translations in sync from your own workflow, without giving Localizer access to your repository.
 ---
 

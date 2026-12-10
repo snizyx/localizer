@@ -1,5 +1,6 @@
 ---
 title: Using a coding agent
+seoTitle: Localize a CLI with a coding agent (AGENTS.md) | Localizer
 description: Let Claude Code, Codex or another coding agent integrate Localizer into your CLI.
 ---
 

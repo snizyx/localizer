@@ -1,6 +1,7 @@
 ---
 title: FAQ
-description: Common questions about Localizer.
+seoTitle: 'FAQ: AI translations for Go and Python CLIs | Localizer'
+description: 'Answers about Localizer: startup cost, catalog size, network use, supported languages and frameworks, translation quality, pricing, trials and cancelling.'
 ---
 
 ## Does Localizer slow down my CLI?

@@ -1,5 +1,11 @@
 <p align="center"><img src="brand/logo.svg" width="96" height="96" alt="Localizer logo"></p>
 <h1 align="center">Localizer</h1>
+<p align="center"><strong>AI localization (i18n) for Go and Python command-line tools</strong></p>
+<p align="center">
+  <a href="https://pkg.go.dev/locale.dev/localizer"><img src="https://pkg.go.dev/badge/locale.dev/localizer.svg" alt="Go Reference"></a>
+  <a href="https://pypi.org/project/localizer/"><img src="https://img.shields.io/pypi/v/localizer" alt="PyPI version"></a>
+  <a href="https://github.com/snizyx/localizer/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/snizyx/localizer/actions/workflows/ci.yml/badge.svg?branch=main&event=push" alt="CI status"></a>
+</p>
 
 Localizer renders a CLI's own strings (help text, flag descriptions, messages, errors, prompts) in the
 user's language. Translations are produced by AI, kept in sync automatically through pull requests, and
@@ -7,6 +13,68 @@ shipped inside your binary or package. Localization adds no network calls and no
 Go with Cobra, kong or urfave/cli; Python with Typer, Click or argparse.
 
 **Documentation: https://locale.dev/** · **Coding agents: [AGENTS.md](AGENTS.md)**
+
+```console
+$ LANG=ja_JP.UTF-8 taskctl add --help
+タスクを追加します。
+
+使い方:
+  taskctl add <title> [flags]
+
+フラグ:
+      --due string       期限 (YYYY-MM-DD 形式)。
+  -h, --help             add のヘルプ
+      --priority level   タスクの優先度: level は low、normal、high のいずれかです。 (デフォルト: "normal")
+```
+
+## Quick start
+
+See it first: either command prints a small demo CLI's help in Japanese. You need Go, or
+[uv](https://docs.astral.sh/uv/) for Python.
+
+```sh
+LANG=ja_JP.UTF-8 go run locale.dev/localizer/examples/demo@latest --help
+LANG=ja_JP.UTF-8 uvx --from "git+https://github.com/snizyx/localizer#subdirectory=python/examples/taskctl" taskctl --help
+```
+
+Then localize your own CLI:
+
+1. **Connect the repository.** Add this workflow as `.github/workflows/localizer.yml` and turn on
+   **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**, or
+   install the [GitHub App](https://locale.dev/guides/github-app/) instead.
+
+   ```yaml
+   name: Localizer
+   on:
+     push:
+       branches: [main] # your default branch
+     workflow_dispatch:
+   permissions:
+     contents: write
+     pull-requests: write
+     id-token: write
+   concurrency:
+     group: localizer # one run at a time: a second push waits
+     cancel-in-progress: false
+   jobs:
+     translations:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v7
+         - uses: snizyx/localizer/action@v0.7.0
+   ```
+
+2. **Merge the onboarding pull request.** It adds `.localizer.yml`, a locales package with one catalog per
+   language, and [the one line](#the-one-line).
+3. **Run your CLI in another language:** `LANG=ja_JP.UTF-8 yourcli --help`. From then on, every push that
+   changes user-facing strings updates one translations pull request.
+
+The hosted service serves public repositories and needs a [subscription](https://locale.dev/pricing/); the
+runtime library is free and also works with catalogs you write yourself.
+[Getting started](https://locale.dev/getting-started/) covers each step, and a coding agent can do the
+integration from [AGENTS.md](AGENTS.md) (also at https://locale.dev/AGENTS.md).
+
+## The one line
 
 ```go
 import (
@@ -35,18 +103,7 @@ localizer.localize(app, "yourcli.locales")  # ← the whole integration for Type
 app()
 ```
 
-```console
-$ LANG=ja_JP.UTF-8 taskctl add --help
-タスクを追加します。
-
-使い方:
-  taskctl add <title> [flags]
-
-フラグ:
-      --due string       期限 (YYYY-MM-DD 形式)。
-  -h, --help             add のヘルプ
-      --priority level   タスクの優先度: level は low、normal、high のいずれかです。 (デフォルト: "normal")
-```
+## How it works
 
 A locales package holds one JSON catalog per language (`ja.json`, `de.json`, …), keyed by the exact
 English source string: `locales/embed.go` embeds them into a Go binary, `yourcli/locales/__init__.py`
@@ -60,9 +117,7 @@ Connect it with:
 - the **[Localizer GitHub App](https://locale.dev/guides/github-app/)**. Install it and merge
   the pull requests it opens.
 
-The first pull request sets everything up, including the line above. The hosted service needs a
-[subscription](https://locale.dev/pricing/); see [Getting started](https://locale.dev/getting-started/). A coding agent can do the integration
-from [AGENTS.md](AGENTS.md) (also at https://locale.dev/AGENTS.md).
+The first pull request sets everything up, including the one line.
 
 Catalogs are plain JSON that you can also write or edit by hand. Localizer keeps a translation you edited
 as long as it is valid (same placeholders as the source, no new control characters); only an entry that
@@ -102,7 +157,9 @@ the Windows display languages) → English. `C` and `POSIX` locales keep English
 `LOCALIZER_LANG=off` disables localization. `LOCALIZER_LANG=qps` pseudo-localizes every known string, which
 is handy for spotting strings that don't go through Localizer yet.
 
-## Try it
+## Demos
+
+From a clone of this repository:
 
 ```sh
 # Go (Cobra; kong and urfave/cli demos live in examples/kong-demo and examples/urfave-demo)

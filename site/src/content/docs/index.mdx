@@ -1,15 +1,21 @@
 ---
 title: AI localization for CLIs
-description: Ship your CLI in your users’ language. AI translations, kept in sync through pull requests and shipped inside your binary or package. Go and Python.
+seoTitle: 'Localizer: AI localization (i18n) for Go and Python CLIs'
+description: Translate a CLI’s help, flags, messages and errors with AI, kept in sync through pull requests. One line for Cobra, kong, urfave/cli, Typer, Click or argparse.
 template: splash
 head:
   - tag: meta
     attrs:
       property: og:type
       content: website
+  # The site's name in search results (https://developers.google.com/search/docs/appearance/site-names).
+  - tag: script
+    attrs:
+      type: application/ld+json
+    content: '{"@context":"https://schema.org","@type":"WebSite","name":"Localizer","alternateName":"locale.dev","url":"https://locale.dev/"}'
 hero:
   title: Your CLI, in your users’ language
-  tagline: Localizer translates a CLI’s own strings (help, flags, messages, errors) with AI, keeps the translations in sync through pull requests, and ships them inside your binary or package. One line of code, no network calls at runtime. Go with Cobra; Python with Typer, Click or argparse.
+  tagline: Localizer translates a CLI’s own strings (help, flags, messages, errors) with AI, keeps the translations in sync through pull requests, and ships them inside your binary or package. One line of code, no network calls at runtime. Go with Cobra, kong or urfave/cli; Python with Typer, Click or argparse.
   image:
     html: |
       <div class="hero-term" role="img" aria-label="taskctl --help printed in Japanese">
@@ -39,6 +45,45 @@ hero:
 ---
 
 import { Card, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Quick start
+
+See it before you set anything up: either command prints a small demo CLI’s help in Japanese. You need Go,
+or [uv](https://docs.astral.sh/uv/) for Python.
+
+<Tabs syncKey="lang">
+<TabItem label="Go">
+```sh
+LANG=ja_JP.UTF-8 go run locale.dev/localizer/examples/demo@latest --help
+```
+</TabItem>
+<TabItem label="Python">
+```sh
+LANG=ja_JP.UTF-8 uvx --from "git+https://github.com/snizyx/localizer#subdirectory=python/examples/taskctl" taskctl --help
+```
+</TabItem>
+</Tabs>
+
+Then localize your own CLI:
+
+<Steps>
+
+1. **Connect your repository.** Add the [GitHub Action](guides/github-action/) to a workflow or install
+   the [GitHub App](guides/github-app/).
+
+2. **Merge the onboarding pull request.** It adds `.localizer.yml`, a locales package with one catalog per
+   language, and the one-line integration.
+
+3. **Keep shipping.** When your strings change, the translations pull request updates itself. Review it
+   and merge it like any other change.
+
+4. **Your users see their language.** Localizer reads their environment and OS settings, and falls back to
+   English.
+
+</Steps>
+
+[Getting started](getting-started/) goes through each step, or [let a coding agent](agents/) do the
+integration.
 
 ## One line of code
 
@@ -157,24 +202,6 @@ Command names, flags, placeholders and your users’ data stay exactly as they a
 		secret to store. Localizer serves open-source repositories only.
 	</Card>
 </CardGrid>
-
-## How it works
-
-<Steps>
-
-1. **Connect your repository.** Add the [GitHub Action](guides/github-action/) to a workflow or install
-   the [GitHub App](guides/github-app/).
-
-2. **Merge the onboarding pull request.** It adds `.localizer.yml`, a locales package with one catalog per
-   language, and the one-line integration.
-
-3. **Keep shipping.** When your strings change, the translations pull request updates itself. Review it
-   and merge it like any other change.
-
-4. **Your users see their language.** Localizer reads their environment and OS settings, and falls back to
-   English.
-
-</Steps>
 
 ## See it on real CLIs
 

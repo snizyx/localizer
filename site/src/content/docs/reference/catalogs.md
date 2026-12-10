@@ -1,5 +1,6 @@
 ---
 title: Catalogs
+seoTitle: Translation catalog format (JSON) | Localizer
 description: The translation catalog format, editing translations, and adding languages.
 ---
 

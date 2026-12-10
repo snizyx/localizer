@@ -1,6 +1,7 @@
 ---
 title: GitHub App
-description: Install the Localizer GitHub App and merge the pull requests it opens.
+seoTitle: GitHub App for CLI translations | Localizer
+description: Install the Localizer GitHub App on a public repository, and it opens a pull request with new translations whenever your CLI’s strings change.
 ---
 
 The GitHub App is the hands-off option. Install it on a repository, and Localizer opens a pull request

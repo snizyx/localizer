@@ -33,10 +33,10 @@ bench:
 python:
 	cd python && uv run --with-editable . --with pytest --with typer --with click --with rich-click pytest -q
 
-# The documentation site (site/, Astro Starlight; published at https://locale.dev). `make site-dev` serves it at
-# http://localhost:4321/.
+# The documentation site (site/, Astro Starlight; published at https://locale.dev), with the checks CI runs on
+# it. `make site-dev` serves it at http://localhost:4321/.
 site:
-	cd site && npm ci && npm run build
+	cd site && npm ci && npm run build && python3 scripts/check-seo.py && python3 scripts/check-links.py
 
 site-dev:
 	cd site && npm ci && npm run dev

@@ -1,6 +1,6 @@
 ---
 title: Terms of Service
-description: The terms for using Localizer's hosted service.
+description: 'The terms for Localizer’s hosted service: the GitHub App, the Action API, plans and payment, AI translations, acceptable use and ending the agreement.'
 tableOfContents: false
 editUrl: false
 ---

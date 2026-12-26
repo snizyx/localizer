@@ -1,6 +1,7 @@
 ---
 title: Configuration
-description: The .localizer.yml reference.
+seoTitle: .localizer.yml configuration reference | Localizer
+description: 'Every .localizer.yml setting: target languages, where the catalogs live, glossary, per-language style, and extraction rules for your own output helpers.'
 ---
 
 `.localizer.yml` sits at the root of your repository. Every setting is optional, and a repository without

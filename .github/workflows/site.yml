@@ -30,6 +30,12 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
       - run: npm run build
+      - name: Check pages
+        # What search engines and link previews see (titles, descriptions, social tags, the sitemap), and
+        # internal links.
+        run: |
+          python3 scripts/check-seo.py
+          python3 scripts/check-links.py
       - name: Check file types
         # The locale.dev CDN serves a request as a file only when its extension is on this list (the
         # request function in the service's site template); any other URL is treated as a page. A new

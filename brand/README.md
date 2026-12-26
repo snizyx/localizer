@@ -8,6 +8,7 @@ One mark, used everywhere: a terminal prompt next to a globe, white on indigo.
 | `avatar.svg` | The same mark on a full square, for places that round or crop avatars themselves: the GitHub App, the Polar organization, social profiles. |
 | `logo-512.png`, `logo-1024.png` | PNG exports of `logo.svg` with transparent corners. |
 | `avatar-512.png` | PNG export of `avatar.svg`: the GitHub App logo. |
+| `social-preview.png` | The repository's link preview on GitHub (1280×640), uploaded by hand in **Settings → General → Social preview**. |
 
 Colors: indigo `#4f46e5` (the site's accent in the light theme) and white. Keep the mark's proportions and
 colors; don't add effects or place it on busy backgrounds.
@@ -23,5 +24,6 @@ rsvg-convert -w 32 -h 32 brand/logo.svg -o site/public/favicon-32.png
 cp brand/logo.svg site/src/assets/logo.svg && cp brand/logo.svg site/public/favicon.svg
 ```
 
-The social image (`site/public/og.png`) and the ICO favicon (`site/public/favicon.ico`) are made from these
-PNGs by `uv run --with pillow python site/scripts/images.py`.
+The social images (`site/public/og.png` for locale.dev and `social-preview.png` for GitHub) and the ICO
+favicon (`site/public/favicon.ico`) are made from these PNGs by
+`uv run --with pillow python site/scripts/images.py`.

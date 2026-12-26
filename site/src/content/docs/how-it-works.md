@@ -1,6 +1,7 @@
 ---
 title: How it works
-description: What happens between a push and a translated CLI.
+seoTitle: 'How it works: from a push to a translated CLI | Localizer'
+description: The open-source runtime applies JSON catalogs inside your CLI; the hosted service translates new strings and keeps one pull request up to date.
 ---
 
 Localizer has two parts. The open-source runtime — a Go module and a Python package — runs inside your CLI.

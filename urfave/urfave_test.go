@@ -213,6 +213,31 @@ func TestCommandHelp(t *testing.T) {
 
 func TestHelpCommand(t *testing.T) {
 	pkgErr := setup(t)
+
+	// "help <unknown>" is an exit-coded error, printed through cli.ErrWriter. With Suggest, urfave/cli
+	// appends a suggestion of the closest command name, worded by SuggestDidYouMeanTemplate, which Localize
+	// translates; the catalog entry for the whole message carries the translated suggestion as its argument.
+	unknownTopics := []struct {
+		suggest       bool
+		topic, en, ja string
+	}{
+		{true, "topc", "No help topic for 'topc'. Did you mean \"topic\"?\n", "'topc' のヘルプトピックはありません。もしかして: \"topic\"\n"},
+		{false, "nosuch", "No help topic for 'nosuch'\n", "'nosuch' のヘルプトピックはありません\n"},
+	}
+	// In English first, before Localize changes urfave/cli's package-level texts for the rest of the test:
+	// these are the source strings of the built-in catalog entries.
+	for _, u := range unknownTopics {
+		root, _, _ := withBuffers(newTestCLI())
+		root.Suggest = u.suggest
+		if err := run(root, "help", u.topic); err == nil {
+			t.Errorf("help %s should fail", u.topic)
+		}
+		if got := pkgErr.String(); got != u.en {
+			t.Errorf("help %s in English: %q, want %q", u.topic, got, u.en)
+		}
+		pkgErr.Reset()
+	}
+
 	out, _, err := runLocalized(t, "help", "topic")
 	if err != nil {
 		t.Fatal(err)
@@ -223,23 +248,17 @@ func TestHelpCommand(t *testing.T) {
 	out, _, _ = runLocalized(t, "help")
 	wantAll(t, "help", out, "名前:\n   demo - デモ CLI。", "コマンド:")
 
-	// "help <unknown>" is an exit-coded error, printed through cli.ErrWriter; with Suggest, urfave/cli
-	// appends the closest command name.
-	_, _, err = runLocalized(t, "help", "topc")
-	if err == nil {
-		t.Error("help for an unknown command should fail")
-	}
-	if got := pkgErr.String(); got != "'topc' のヘルプトピックはありません。topic\n" {
-		t.Errorf("help topc: %q", got)
-	}
-	pkgErr.Reset()
-
-	root, _, _ := withBuffers(newTestCLI())
-	root.Suggest = false
-	Localize(root, catalogs, localizer.WithLanguage("ja"))
-	_ = run(root, "help", "nosuch")
-	if got := pkgErr.String(); got != "'nosuch' のヘルプトピックはありません\n" {
-		t.Errorf("help nosuch: %q", got)
+	for _, u := range unknownTopics {
+		root, _, _ := withBuffers(newTestCLI())
+		root.Suggest = u.suggest
+		Localize(root, catalogs, localizer.WithLanguage("ja"))
+		if err := run(root, "help", u.topic); err == nil {
+			t.Errorf("help %s should fail", u.topic)
+		}
+		if got := pkgErr.String(); got != u.ja {
+			t.Errorf("help %s in Japanese: %q, want %q", u.topic, got, u.ja)
+		}
+		pkgErr.Reset()
 	}
 }
 
